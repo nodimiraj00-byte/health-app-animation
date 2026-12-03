@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    *{
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      
+    }
+    body{
+      background-color: #ffffff;
+      color: white;
+    }
+    .tracking_area{
+      width: 100%;
+      padding: 20px;
+
+    }
+    .inner_tracking h2{
+      margin-top: 50px;
+      color: black;
+      font-size: 40px;
+      
+    }
+    .inner_tracking{
+        width: 98%;
+        max-width: 800px;
+        text-align: center;
+        margin: 0 auto;
+    }
+    .inner_tracking.main{
+      display: flex;
+      justify-content: center;
+      margin-top: 90px;
+      align-items: stretch;
+    }
+    .child_tracking{
+      background-color: #FF9808;
+      width: 25%;
+      margin: 1%;
+      padding: 20px;
+      border-radius: 30px;
+      box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.2) ;
+    }
+    .child_tracking:nth-child(2){
+      background-color: #FF653F;
+    }
+    .child_tracking:nth-child(3){
+      background-color: #5BC0BE;
+    }
+    .child_tracking:nth-child(4){
+      background-color: #7B9268;
+    }
+    .child_tracking i{
+      font-size: 40px;
+      padding: 10px;
+    }
+    .child_tracking h5{
+      font-size: 24px;
+         font-weight: bold;
+        text-transform: uppercase;
+    }
+    .child_tracking p{
+      font-size: 20px;
+         font-weight: bold;
+    }
+    .counter{
+      font-size: 25px;
+      margin-right: 6px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+<div class="tracking_area">
+  <div class="inner_tracking title">
+    <h2>How Are You Feelig???</h2>
+  </div>
+  <div class="inner_tracking main">
+    <div class="child_tracking">
+      <i class="fas fa-heartbeat"></i>
+      <h5>Heart Rate</h5>
+      <p><span class="counter" data-target="75">0</span>bpm</p>
+    </div>
+    <div class="child_tracking">
+      <i class="fas fa-moon"></i>
+      <h5>Sleep</h5>
+      <p><span class="counter" data-target="8">0</span>hours</p>
+    </div>
+    <div class="child_tracking">
+      <i class="fas fa-cocktail"></i>
+      <h5>Watar</h5>
+      <p><span class="counter" data-target="10">0</span>liter</p>
+    </div>
+    <div class="child_tracking">
+      <i class="fas fa-walking"></i>
+      <h5>walking</h5>
+      <p><span class="counter" data-target="10000">0</span>steps</p>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script>
+    let counters=document.querySelectorAll('.counter');
+    let time=300;
+    counters.forEach((counter)=>{
+      let updateCounter=()=>{
+        let target=+counter.getAttribute('data-target');
+        let count=+counter.innerText;
+        let increment=target/time;
+        if(count<target){
+          counter.innerText=Math.ceil(count+increment);
+          setTimeout(updateCounter,1);
+        }else{
+          counter.innerText=target;
+        }
+      }
+      updateCounter();
+    })
+  </script>
+</body>
+</html>
